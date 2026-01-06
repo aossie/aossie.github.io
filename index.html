@@ -4,20 +4,57 @@ layout: default
 
 <div class="home">
 
-  <h1 class="page-heading">Posts</h1>
+  <!-- AOSSIE INTRO SECTION -->
+  <section class="intro">
+    <h1 class="page-heading">AOSSIE</h1>
 
-  <ul class="post-list">
-    {% for post in site.posts %}
-      <li>
-        <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
+    <p>
+      <strong>AOSSIE (Australian Open Source Software Innovation and Education)</strong>
+      is a not-for-profit organization that supports open-source software development
+      and open education initiatives.
+    </p>
 
-        <h2>
-          <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-        </h2>
-      </li>
-    {% endfor %}
-  </ul>
+    <p>
+      We work with students, educators, and contributors worldwide to build,
+      maintain, and promote impactful open-source projects.
+    </p>
 
-  <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | prepend: site.baseurl }}">via RSS</a></p>
+    <p>
+      This website serves as a central place to share updates, posts, and information
+      related to AOSSIE’s activities and community.
+    </p>
+  </section>
+
+  <hr />
+
+  <!-- POSTS SECTION -->
+  <section class="posts">
+    <h2 class="page-heading">Posts</h2>
+
+    <ul class="post-list">
+      {% for post in site.posts %}
+        <li>
+          <span class="post-meta">
+            {{ post.date | date: "%b %-d, %Y" }}
+          </span>
+
+          <h3>
+            <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">
+              {{ post.title }}
+            </a>
+          </h3>
+        </li>
+      {% endfor %}
+    </ul>
+
+    {% if site.posts.size == 0 %}
+      <p>No posts yet. Check back soon for updates.</p>
+    {% endif %}
+  </section>
+
+  <!-- RSS -->
+  <p class="rss-subscribe">
+    Subscribe <a href="{{ "/feed.xml" | prepend: site.baseurl }}">via RSS</a>
+  </p>
 
 </div>
